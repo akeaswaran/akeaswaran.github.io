@@ -3,6 +3,7 @@ layout: post
 title:  Failure to Qualify
 description: A rant on the US national team and its failure to qualify for the 2018 World Cup
 permalink: /failure-to-qualify/
+published: false
 ---
 
 <figure>

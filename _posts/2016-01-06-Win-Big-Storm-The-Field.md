@@ -3,6 +3,7 @@ layout: post
 title: Win Big, Storm the Field
 description: The Story of October 24, 2015
 permalink: /miracle-on-techwood-drive/
+published: false
 ---
 
 I’ve always been a huge football fan. Now, I’ve never played a down of the sport, but I’ve lived and breathed it for as long as I can remember. One of my earliest memories is of the [final play of Super Bowl XXXIV](https://youtu.be/5g2evJ0BRvs?t=18m36s); I was 2-years-old and awed by a navy-shirted man who dove for a big white line as a white-shirted man grabbed for his ankles. Ever since then, I’ve been hooked to the sport, watching every game I can and learning as much about its deep and rich history as possible. I used to be a huge bandwagon fan; I grew up in an era where my hometown team (the San Francisco 49ers) was middling at best and Brett Favre, Peyton Manning, and Tom Brady ruled the skies, the scoreboards, and the record books; so naturally, I was drawn to the teams that won the most: the Packers, Colts, and Patriots of the NFL. Watching these teams play instilled me with a love of the game and a love of victory that remains to this day.
