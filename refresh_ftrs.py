@@ -19,13 +19,34 @@ import time
 from bs4 import BeautifulSoup
 from dateutil.parser import parse
 import html
+import unicodedata
+import re
+
+def slugify(value, allow_unicode=False):
+    """
+    Taken from https://github.com/django/django/blob/master/django/utils/text.py
+    Convert to ASCII if 'allow_unicode' is False. Convert spaces or repeated
+    dashes to single dashes. Remove characters that aren't alphanumerics,
+    underscores, or hyphens. Convert to lowercase. Also strip leading and
+    trailing whitespace, dashes, and underscores.
+    """
+    value = str(value)
+    if allow_unicode:
+        value = unicodedata.normalize('NFKC', value)
+    else:
+        value = unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode('ascii')
+    value = re.sub(r'[^\w\s-]', '', value.lower())
+    return re.sub(r'[-\s]+', '-', value).strip('-_')
 
 print('Starting update of blog with recent FTRS posts.')
 print('Checking date of last published blog post...')
-onlyfiles = [f for f in listdir('./_posts') if isfile(join('./_posts', f))]
+
+posts_dir = './src/content/posts/'
+
+onlyfiles = [f for f in listdir(posts_dir) if isfile(join(posts_dir, f)) and re.match(r'^(\d{4}\-\d{2}\-\d{2})', f)]
 onlyfiles.sort()
 last_title = onlyfiles[-1]
-m = re.search('^([0-9]+\-[0-9]+\-[0-9]+)', last_title)
+m = re.search(r'^(\d{4}\-\d{2}\-\d{2})', last_title)
 if m:
     found = m.group(1)
     last_date = time.strptime(found, '%Y-%m-%d')
@@ -41,8 +62,8 @@ if m:
         if a.published_parsed > last_date:
             print('Formatting and writing \"' + a.title + '\" to _posts...')
             title = html.unescape(a.title)
-            if len(title) > 56:
-                title = title[:56].rstrip() + "..."
+            if len(title) > 75:
+                title = title[:75].rstrip() + "..."
             link = a.link
 
             # The dek/subtitle for the article is always the first <p> tag, so use BeautifulSoup to retreive this.
@@ -53,12 +74,12 @@ if m:
             else:
                 dek = html.unescape(a.summary)
 
-            if len(dek) > 54:
-                dek = dek[:54].rstrip() + "..."
+            if len(dek) > 100:
+                dek = dek[:100].rstrip() + "..."
 
             # Parse and format the date (ISO format) of the article to use in the file name.
             post_date = parse(a.published)
-            new_file_path = './_posts/' + post_date.strftime("%Y") + '-' + post_date.strftime("%m") + '-' + post_date.strftime("%d") + '-'+title.lower().replace(' ', '-').replace('!', '').replace(':','').replace('?','').replace('/','-').replace(',','').replace('&','and')+'.md'
+            new_file_path = posts_dir + post_date.strftime("%Y-%m-%d") + '-' + slugify(title.lower()) +'.md'
 
             md_pieces = [
                 '---',
@@ -70,7 +91,7 @@ if m:
                 md_pieces.append(f'description: "{dek}"')
 
             md_pieces += [
-                f'permalink: "{link}"',
+                f'canonicalURL: "{link}"',
                 '---'
             ]
 

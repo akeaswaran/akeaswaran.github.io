@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { toTransitionName } from "@/utils/toTransitionName";
+import Datetime from "./Datetime.astro";
+import Image from "astro/components/Image.astro";
+import asa from '../assets/icons/asa.webp';
+import ftrs from '../assets/icons/ftrs.webp';
+import type { ImageMetadata } from "astro";
+
+type Props = {
+  variant?: "h2" | "h3";
+} & CollectionEntry<"posts">;
+
+const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+
+const { title, description, canonicalURL, ...props } = data;
+
+const IMAGE_SOURCES = {
+  "americansocceranalysis.com": {
+    image: asa,
+    alt: "Post on AmericanSoccerAnalysis.com."
+  },
+  "fromtherumbleseat.com": {
+    image: ftrs,
+    alt: "Post on FromTheRumbleSeat.com."
+  },
+}
+
+function getSourceMeta(url?: string): { image: ImageMetadata, alt: string } | null {
+  if (!url) {
+    return null
+  }
+
+  for (const [domain, meta] of Object.entries(IMAGE_SOURCES)) {
+    if (url.includes(domain)) {
+      return meta;
+    }
+  }
+
+  return null;
+}
+
+const sourceMeta = getSourceMeta(canonicalURL);
+---
+
+<li class="my-6">
+    <a
+      href={canonicalURL ?? getPostUrl(id, filePath, Astro.currentLocale)}
+      class:list={[
+        "text-accent inline-block text-lg font-medium",
+        "decoration-dashed underline-offset-4 hover:underline",
+        "focus-visible:no-underline focus-visible:underline-offset-0",
+      ]}
+    >
+      <Heading transition:name={toTransitionName(id)}>
+          {sourceMeta && <Image class={"h-5 w-5 inline me-1"} src={sourceMeta.image} alt={sourceMeta.alt} />} {title}
+        </Heading>
+    </a>
+  <Datetime {...props} />
+  <p>{description}</p>
+</li>
