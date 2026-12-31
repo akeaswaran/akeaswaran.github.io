@@ -9,13 +9,13 @@ jobs:
         runs-on: ubuntu-latest
         name: FTRS Articles Update
         steps:
-          - uses: actions/checkout@v5
+          - uses: actions/checkout@v7
           - name: Install uv
-            uses: astral-sh/setup-uv@v6
+            uses: astral-sh/setup-uv@v7
           - name: Update articles
             run: uv run refresh_ftrs.py
           - name: Push updated files
-            uses: test-room-7/action-update-file@v2.0.0
+            uses: test-room-7/action-update-file@v2.1.0
             timeout-minutes: 2
             with:
               file-path: src/content/posts/*.md
