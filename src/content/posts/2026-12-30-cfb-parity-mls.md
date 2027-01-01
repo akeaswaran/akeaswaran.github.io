@@ -63,9 +63,9 @@ Nevertheless, this relationship between PPG Margin and Future Win % holds across
 
 If we filter our dataset down to conference play (which makes for a comparison closer to ASA's), we see the same results:
 
-![Predictiveness - Conf Play Summary](@/assets/images/cfb-mls-parity/overall/2026-12-31/predictiveness-conf-play.png.png)
+![Predictiveness - Conf Play Summary](@/assets/images/cfb-mls-parity/2026-12-31/predictiveness-conf-play.png)
 
-![PPG Margin - Conf Play](@/assets/images/cfb-mls-parity/overall/2026-12-31/conference-only.png)
+![PPG Margin - Conf Play](@/assets/images/cfb-mls-parity/2026-12-31/conference-only.png)
 
 We can also bin this relationship by Power 4 (or 5) versus Group of 6 (or 5):
 
