@@ -5,7 +5,6 @@ pubDatetime: 2026-12-30T14:37:15.899311+00:00
 modDatetime: 2026-12-30T14:37:15.899311+00:00
 permalink: /cfb-parity-mls/
 tags: ["CFB", "CFB Analytics"]
-draft: true
 ---
 
 Today's regulatory environment in college football is far, _far_ different than the one I began watching the sport in ~2013, but two things have seemingly remained clear: television eyeballs equal money and money equals power. The Big Ten (B1G) and Southeastern Conference (SEC) [both now clear \$1B in total revenues](https://www.usatoday.com/story/sports/college/2026/05/22/power-4-conference-money-comparison-big-ten-sec-acc-big-12-pac-12-brett-yormark/90204563007/) on the backs of their first-tier media rights deals, allowing them to distribute a minimum of \$76M and \$70M to each full member school, respectively. In comparison, the Atlantic Coast Conference (ACC) and Big 12 distributed just over half that amount to their members: \$43M and \$38M, respectively. Conference commissioners Greg Sankey (SEC) and Tony Pettiti (B1G) were able to use this revenue gap to their extreme benefit, pushing through another round of expansion to the College Football Playoff (CFP) (which only recently grew from four teams to 12 teams) to 24 teams. 
@@ -37,19 +36,17 @@ They go onto to justify disparity affecting league predictability by looking at 
 Given that I am on holiday break and not supposed to be thinking about soccer (sorry!), I figured it would be fun to apply the same methodology to figure out: 
 
 - which metric(s) are most predictive of future team performance
-- how (total and conference) wins are distributed and what that says about the parity of college football and each conference
-- what the competitive environment (defined by its predictability and disparity) of modern college football looks like
+- how (total and conference) wins and NIL budgets are distributed and what that says about the parity of college football and each conference
+- what the competitive environment (defined by its predictability and budgetary/wins disparity) of modern college football looks like
 
 ---
 
-# Methodology
+## Predictiveness
 
 Methods:
 - Based on methods established by https://www.americansocceranalysis.com/home/2022/7/19/the-replication-project-is-xg-the-best-predictor-of-future-results and http://web.archive.org/web/20181112175811/http://www.11tegen11.com/2015/01/05/the-best-predictor-for-future-performance-is-expected-goals/, I ran the same study for CFB on a number of metrics.
 - Aggregate past performance to predicting remaining schedule (show example text from 11tegen11)
 - randomly shuffled team-season games to minimize ordering effects
-
-# Predictiveness
 
 ![Predictiveness - Metrics Summary](@/assets/images/cfb-mls-parity/overall/2026-12-30/summary.png)
 
@@ -64,17 +61,19 @@ Nevertheless, this relationship between PPG Margin and Future Win % holds across
 
 ![PPG Margin - Conf Strength](@/assets/images/cfb-mls-parity/overall/2026-12-30/conference.png)
 
-You can see the same relationship if we limit just to conference games / future conference win %:
+If we filter our dataset down to conference play (which makes for a comparison closer to ASA's), we see the same results:
 
+![Predictiveness - Conf Play Summary](@/assets/images/cfb-mls-parity/overall/2026-12-31/predictiveness-conf-play.png.png)
 
+![PPG Margin - Conf Play](@/assets/images/cfb-mls-parity/overall/2026-12-31/conference-only.png)
 
 We can also bin this relationship by Power 4 (or 5) versus Group of 6 (or 5):
 
 ![PPG Margin - Grouping Strength](@/assets/images/cfb-mls-parity/overall/2026-12-30/grouping.png)
 
+## Disparity
 
-
-# Disparity
+### Wins
 
 I'd be remiss here not to mention [prior work using Gini coefficients to evaluate parity in college football](https://www.frogsowar.com/2018/6/14/17343184/win-equality-an-economic-survey-of-college-football-parity-in-the-modern-era) from the old SBNation blog [_Frogs o' War_](https://www.frogsowar.com). This is from 2018 (prior to TCU's more recent success, which peaked with a 2022 NCG appearance), but it starts from a similar place:
 
@@ -90,36 +89,74 @@ But after evaluating Gini coefficients and wins distributions, the conclusion is
 
 Does this finding still hold up in 2026? The devil is in the details:  
 
-(overall chart)
+![2001-2026 Gini Trends](@/assets/images/cfb-mls-parity/2026-12-31/2001-2026-gini-trends.png)
 
+While there is some uncertainty within the 2005 to 2017 window, it seems clear that, as least since the start of the CFP era (2014), disparity in CFB has dropped (and thus, parity has increased). This makes sense given the factors we discussed before: compensation and freedom of player movement have allowed players to find better fits if they're not getting playing time at a power school AND schools have also had older players via the extra COVID year of eligibility. 
 
-While there is some uncertainty in the previous work's 2005 to 2017 window, it seems clear now that, as least since the start of the CFP era (2014), disparity in CFB has dropped (and thus, parity has increased). This makes sense given the factors we discussed before: compensation and freedom of player movement have allowed players to find better fits if they're not getting playing time at a power school AND schools have also had older players via the extra COVID year of eligibility. 
-
-
-(by grouping)
+![2001-2026 Gini Trends - P4/G6](@/assets/images/cfb-mls-parity/2026-12-31/2001-2026-gini-trends-grouping.png)
 
 The Power 4 conferences have also generally have more parity than the Group of 6 conferences. While there might be more to dig into with the Power 4's relative competitive balance (unbalanced schedules? divisions? playing Power 4 non-conference games?), the Group of 6 mark here makes sense to me: there are generally only a handful of clearly/nationally "good" teams in those conferences that beat up on the dregs of the group and punch up into the P4. Hopefully more of them will get a shot in an even-more-expanded playoff field starting in 2027 (though the aforementioned lack of autobids makes that unlikely).
 
-# Competitive Environment
+### NIL Budgets
+
+Thanks to recent reporting from [The Athletic](https://www.nytimes.com/athletic/interactive/college-football-nil-spending-budgets/), we can now discuss and compare college football budgets with a bit more certainty (at least at the Power 4 level). Let's first take a look at the overall distribution of NIL budgets:
+
+![2026 NIL Budgets - by conference](@/assets/images/cfb-mls-parity/2026-12-31/2026-nil-conference.png)
+
+The SEC and B1G have proper stratification within their ranks, while the ACC and Big 12 are led by one big spender each. With the notable exception of LSU (hi Lane!), each of the teams that have outspent the rest of their conferences have made the 12-team College Football Playoff (since 2024). ASA briefly discussed the spending differences between top and bottom teams in Europe, benchmarking that top teams spent 4x the median teams and 10x the bottom teams. With this budget data in hand, we can assess individual conferences the same way:
+
+| Conference | Minimum Spend ($, millions) | Median Spend ($, millions) | Maximum Spend ($, millions) | Max/Min Ratio | Max/Median Ratio |
+|------------|:---------------------:|:--------------------:|:---------------------:|:-------------:|:----------------:|
+| ACC        |          10.5         |         22.00        |          47.0         |    4.48x   |     2.14x     |
+| Big 12     |          15.0         |         19.75        |          40.0         |    2.67x   |     2.03x     |
+| Big Ten    |          18.0         |         25.50        |          51.5         |    2.86x   |     2.02x     |
+| SEC        |          23.5         |         33.25        |          50.0         |    2.13x   |     1.50x     |
+
+Naturally, this brings us to looking at the Gini coefficient for budgets in each conference:
+
+![2026 NIL Budgets - Gini](@/assets/images/cfb-mls-parity/2026-12-31/2026-nil-gini-conference.png)
+
+The depth of the B1G (and the SEC) results in more financial parity, which is fascinating to juxtapose against the (relatively) predictable nature of the conference. 
+
+## Competitive Environment
 
 By putting our tools for predictability and disparity together, we can be a bit more educated about how competition is structured in modern college football.
 
 First, we can ~~steal from~~ borrow from ASA's design to determine if the disparity of a conference has an effect on its predictability:
 
-(gini vs corr)
+![Gini vs Conf Wins Corr](@/assets/images/cfb-mls-parity/2026-12-31/gini-conf-wins.png)
 
-Within the bounds of conference play, we can say with some certainty that the stratification of a conference boosts how predictable it is.
+Within the bounds of conference play, the stratification of a conference boosts how predictable it is, but the fit is murkier for college football than it is for soccer.
 
-Then, how much does relative opponent quality matter for predictability? We can define opponent quality by using Net Adjusted EPA/Play from GameOnPaper.com, tier it much like ASA did (sawing off the top and bottom quartiles, then declaring the middle "Mid"), then look at the same set of metrics from our initial tests:
+Then, how much does relative opponent quality matter for predictability? We can define team quality using Net Adjusted EPA/Play from GameOnPaper.com, tier the teams much like ASA did, then look at the same set of metrics from our initial tests. But given that there would be far more teams in each of ASA's three quality tiers if we applied the same tiering method to college football (EX: 34 in the top tier), it makes more sense to compare matchups by the _quartiles_ of both teams:
 
-(quality graphic)
+![Metrics - Relative Opponent Quality](@/assets/images/cfb-mls-parity/2026-12-31/quality.png)
 
-We can see that in general, games between equal opponents are less predictable than games between unequal opponents, but the difference here is far more marginal than the same difference in European soccer.
+The results here are inconclusive compared to European soccer, suggesting that the old adage about "any team can win on any given Saturday" may have _some_ merit to it. 
 
+What if we run the same analysis based on budget tiers? [The Athletic](https://www.nytimes.com/athletic/interactive/college-football-nil-spending-budgets-records-tracker/) found that Power 5 college football teams with the higher NIL budget (by $5M+) generally won more games in 2026. Here's a breakdown by tier:
 
-Given that there are more teams in each quality tier in college football (34 in the top tier) versus soccer (six in the top tier), it might make sense to compare strength quartiles against each other directly instead of shoving middle teams all together:
+| **Budget gap** | **Win % of higher-budget team** | **Record** |
+|:--------------:|:--------------------------------------------:|:----------:|
+| At least \$20M  |                      77%                     |    33-10   |
+| \$15M to \$20M   |                      74%                     |    26-9    |
+| \$10M to \$15M   |                      68%                     |    25-12   |
+| \$5M to \$10M    |                      51%                     |    47-45   |
+| **Overall**      |                    **63%**                       |    **131-76**  |
 
-(quality graphic redux)
+With this in mind, do these budgetary differences actually induce differences in predictability? _Not so fast, my friend_:
+
+![Metrics - NIL Budget Tier](@/assets/images/cfb-mls-parity/2026-12-31/budget.png)
+
+It's quite striking that increasing the budgetary gap between teams doesn't clearly increase predictiveness across the board. The predictiveness of budgetary differences alone on wins is also quite poor: only 6% of the variance in wins can be explained this way.
+
+Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_ (summarized in part in [this interview series](https://www.forbes.com/sites/zachslaton/2012/06/04/the-author-the-economist-an-interview-with-soccernomics-authors-part-1/) at Forbes) that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
+
+Finally, if we swap in budget disparity in place of conference wins disparity, the relationship between stratification and predictiveness becomes wholly unclear:
+
+![2026 - NIL Budget Disparity vs Predictiveness](@/assets/images/cfb-mls-parity/2026-12-31/2026-budget-gini-vs-predictiveness.png)
+
+But with all of these budget related findings, we have to remember: we're working with an incredibly small sample size of games and only one season of budgetary data. 
 
 ---
 
