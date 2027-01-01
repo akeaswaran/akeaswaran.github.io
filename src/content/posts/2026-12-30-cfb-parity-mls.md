@@ -69,7 +69,7 @@ In our case, I used FBS versus FBS regular season games from 2014 to 2026, ignor
 - **Win %**: Team Total Wins / Games
 - **EPA Success % Margin**: (Team Plays with EPA > 0 / Team Total Plays) - (Opponent Plays with EPA > 0 / Opponent Total Plays)
 - **EPA Success Ratio**: Team Plays with EPA > 0 / (Team Plays EPA > 0 + Opponent Plays EPA > 0)
-- **Success % Margin**: Team Successful[^15] Plays / (Team Successful Plays + Opponent Successful Plays)
+- **Success % Margin**: Team Successful[^1] Plays / (Team Successful Plays + Opponent Successful Plays)
 - **Success Ratio**: (Team Successful Plays / Team Total Plays) - (Opponent Successful Plays / Opponent Total Plays)
 
 After some futzing around with point differential and points per game differential, I chose **Win %** to represent future performance. Instead of simulating 1000 team-seasons like ASA did, I chose to do 50 (mostly arbitrarily, because 1000 took too long to run on my computer). To the results!
@@ -93,7 +93,7 @@ If we filter our dataset down to conference play (which makes for a comparison c
 
 ![PPG Margin - Conf Play](@/assets/images/cfb-mls-parity/2026-12-31/conference-only.png)
 
-We can also bin this relationship by Power 4 (or 5) versus Group of 6 (or 5):
+We can also bin this relationship by Power 4 (or 5) versus Group of 6 (or 5), where P4 conferences are generally more predictable than G6 ones.
 
 ![PPG Margin - Grouping Strength](@/assets/images/cfb-mls-parity/overall/2026-12-30/grouping.png)
 
@@ -176,7 +176,7 @@ With this in mind, do these budgetary differences actually induce differences in
 
 It's quite striking that increasing the budgetary gap between teams doesn't clearly increase predictiveness across the board. The predictiveness of budgetary differences alone on wins is also quite poor: only 6% of the variance in wins can be explained this way.
 
-Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_ (summarized in part in [this interview series](https://www.forbes.com/sites/zachslaton/2012/06/04/the-author-the-economist-an-interview-with-soccernomics-authors-part-1/) at Forbes) that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
+Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_[^2] that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
 
 Finally, if we swap in budget disparity in place of conference wins disparity, the relationship between stratification and predictiveness becomes wholly unclear:
 
@@ -193,11 +193,19 @@ With all of this data in hand, what did we learn about (major) college football 
 3. The more stratified a conference is (by wins), the more predictable it tends to be. _However_, the same does _not_ hold true for _budgetary_ stratification.
 4. While budget disparities can pick winners accurately, they can't predict future performance as a whole. 
 
-But the passage of the PCSA makes right now an inflection point for competitive balance analysis in the sport. Player spending will be capped (in theory, it already was -- but depends on how much you expect anyone in college football to follow the rules) and player freedom of movement has been re-restricted, creating contavening effects:
+But the passage of the PCSA makes right now an inflection point for competitive balance analysis in the sport. Player spending will be capped[^3] and player freedom of movement has been re-restricted, creating contavening effects:
 
 1. If player movement is reduced, then teams can hoard talent. Parity should decrease and team performances should become more predictable.
 2. BUT if player spending is reduced, then teams can't afford to hoard talent. Parity should _increase_ and team performances should become _less_ predictable.
 
 As it stands, college football is...statistical noise -- an enigma -- [a random number generator we make narrative of](https://xkcd.com/904/). Compared to college football, soccer's competitive structure is more akin to baseball's regular season: more games means more opportunities for wheat to clearly separate itself from chaff. But college football itself is more like baseball's postseason: the pressure cooker of a smaller sample size and unbalanced scheduling mean that one wrong bounce (of a very oddly-shaped ball) has a massive effect on outcomes. It's why the games aren't actually played on paper ([as much as maybe we'd want them to be](https://gameonpaper.com/cfb)).
 
-[^15]: an offensive play is “successful” if the offense gains 50% of the needed yardage on first down, 70% on second, and 100% on 3rd and 4th down. Based on [@ESPN_BillC](https://bsky.app/profile/espnbillc.bsky.social)'s definitions from FootballOutsiders (RIP) and _[Football Study Hall](https://www.amazon.com/clp/1484989961?lv=shuf&channelId=590)_.
+---
+
+#### Footnotes
+
+[^1]: An offensive play is “successful” if the offense gains 50% of the needed yardage on first down, 70% on second, and 100% on 3rd and 4th down. Based on [@ESPN_BillC](https://bsky.app/profile/espnbillc.bsky.social)'s definitions from FootballOutsiders (RIP) and _[Football Study Hall](https://www.amazon.com/clp/1484989961?lv=shuf&channelId=590)_.
+
+[^2]: Summarized in part in [this interview series at Forbes](https://www.forbes.com/sites/zachslaton/2012/06/04/the-author-the-economist-an-interview-with-soccernomics-authors-part-1/).
+
+[^3]: In theory, it already was -- but how much you believe that depends on how much you expect anyone in college football to follow the rules.
