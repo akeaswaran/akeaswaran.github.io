@@ -1,8 +1,8 @@
 ---
 title: Evaluating College Football's Competitive Environment
 description: Adapting the seminal study on expected goals and future performance to college football.
-pubDatetime: 2027-01-01T20:00:00-05:00
-modDatetime: 2027-01-01T20:00:00-05:00
+pubDatetime: 2027-01-01T17:00:00-05:00
+modDatetime: 2027-01-01T17:00:00-05:00
 permalink: /cfb-parity-mls/
 tags: ["CFB", "CFB Analytics"]
 ---
