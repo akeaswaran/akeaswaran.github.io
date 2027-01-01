@@ -43,10 +43,36 @@ Given that I am on holiday break and not supposed to be thinking about soccer (s
 
 ## Predictiveness
 
-Methods:
-- Based on methods established by https://www.americansocceranalysis.com/home/2022/7/19/the-replication-project-is-xg-the-best-predictor-of-future-results and http://web.archive.org/web/20181112175811/http://www.11tegen11.com/2015/01/05/the-best-predictor-for-future-performance-is-expected-goals/, I ran the same study for CFB on a number of metrics.
-- Aggregate past performance to predicting remaining schedule (show example text from 11tegen11)
-- randomly shuffled team-season games to minimize ordering effects
+To evaluate predictiveness of metrics, I followed the same procedures as [Sander IJtsma from 11tegen11](http://web.archive.org/web/20181112175811/http://www.11tegen11.com/2015/01/05/the-best-predictor-for-future-performance-is-expected-goals/): 
+
+<blockquote>
+The data set consists of the 2012/13 and 2013/14 seasons for the top-5 leagues in Europe, and the 2013/14 Eredivisie. I’ve selected the following metrics, with clear definitions found at the bottom of this post.
+
+- Points per Game
+- Goal Ratio
+- Total Shots Ratio
+- Shots on Target Ratio
+- Expected Goals Ratio
+
+All of these metrics are tested for their correlation to future performance in terms of future points per game and future goal ratio. This is done for each match round of the season.
+
+For example, after 8 match rounds played, all twelve metrics are computed over match days 1 to 8 and compared to points per game and goal ratio from match round 9 to the end of the season. This is done by fitting a linear model and noting the correlation in terms of R squared. This process is repeated for each metric at every match round, to obtain R-squared values for each metric at each point in the season.
+</blockquote>
+
+In our case, I used FBS versus FBS regular season games from 2014 to 2026, ignoring the 2020 season (because COVID made everything weird) and picked the following metrics based on my prior knowledge about college football and on a whim to test out some ideas borrowed from soccer:
+
+- **EPA/Play Margin**: Team EPA/Play - Opponent EPA/Play
+- **Total EPA Margin**: Team Total EPA - Opponent Total EPA
+- **Pts/Game Margin**: (Team Total Points / Games) - (Opponent Total Points / Games)
+- **Pts Ratio**: Team Total Points / (Team Total Points + Opponent Total Points)
+- **Yds/Play Margin**: (Team Total Yards / Games) - (Opponent Total Yards / Games)
+- **Win %**: Team Total Wins / Games
+- **EPA Success % Margin**: (Team Plays with EPA > 0 / Team Total Plays) - (Opponent Plays with EPA > 0 / Opponent Total Plays)
+- **EPA Success Ratio**: Team Plays with EPA > 0 / (Team Plays EPA > 0 + Opponent Plays EPA > 0)
+- **Success % Margin**: Team Successful[^15] Plays / (Team Successful Plays + Opponent Successful Plays)
+- **Success Ratio**: (Team Successful Plays / Team Total Plays) - (Opponent Successful Plays / Opponent Total Plays)
+
+After some futzing around with point differential and points per game differential, I chose **Win %** to represent future performance. Instead of simulating 1000 team-seasons like ASA did, I chose to do 50 (mostly arbitrarily, because 1000 took too long to run on my computer). To the results!
 
 ![Predictiveness - Metrics Summary](@/assets/images/cfb-mls-parity/overall/2026-12-30/summary.png)
 
@@ -160,7 +186,18 @@ But with all of these budget related findings, we have to remember: we're workin
 
 ---
 
-After all of that, what did we learn about the competitive environment of college football?
+With all of this data in hand, what did we learn about (major) college football itself?
 
-- Insert NIL parity conclusion here
-- PCSA + NIL + transfer considerations moving forward
+1. Despite its deterministic nature (with yards building into points), college football at the FBS level is a wildly unpredictable sport.
+2. Despite conference realignment and NIL budget disparities between schools within the same conference, parity in college football has generally increased since the start of the College Football Playoff. 
+3. The more stratified a conference is (by wins), the more predictable it tends to be. _However_, the same does _not_ hold true for _budgetary_ stratification.
+4. While budget disparities can pick winners accurately, they can't predict future performance as a whole. 
+
+But the passage of the PCSA makes right now an inflection point for competitive balance analysis in the sport. Player spending will be capped (in theory, it already was -- but depends on how much you expect anyone in college football to follow the rules) and player freedom of movement has been re-restricted, creating contavening effects:
+
+1. If player movement is reduced, then teams can hoard talent. Parity should decrease and team performances should become more predictable.
+2. BUT if player spending is reduced, then teams can't afford to hoard talent. Parity should _increase_ and team performances should become _less_ predictable.
+
+As it stands, college football is...statistical noise -- an enigma -- [a random number generator we make narrative of](https://xkcd.com/904/). Compared to college football, soccer's competitive structure is more akin to baseball's regular season: more games means more opportunities for wheat to clearly separate itself from chaff. But college football itself is more like baseball's postseason: the pressure cooker of a smaller sample size and unbalanced scheduling mean that one wrong bounce (of a very oddly-shaped ball) has a massive effect on outcomes. It's why the games aren't actually played on paper ([as much as maybe we'd want them to be](https://gameonpaper.com/cfb)).
+
+[^15]: an offensive play is “successful” if the offense gains 50% of the needed yardage on first down, 70% on second, and 100% on 3rd and 4th down. Based on [@ESPN_BillC](https://bsky.app/profile/espnbillc.bsky.social)'s definitions from FootballOutsiders (RIP) and _[Football Study Hall](https://www.amazon.com/clp/1484989961?lv=shuf&channelId=590)_.
