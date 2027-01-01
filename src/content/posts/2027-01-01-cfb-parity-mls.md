@@ -200,6 +200,8 @@ But the passage of the PCSA makes right now an inflection point for competitive 
 
 As it stands, college football is...statistical noise -- an enigma -- [a random number generator we make narrative of](https://xkcd.com/904/). Compared to college football, soccer's competitive structure is more akin to baseball's regular season: more games means more opportunities for wheat to clearly separate itself from chaff. But college football itself is more like baseball's postseason: the pressure cooker of a smaller sample size and unbalanced scheduling mean that one wrong bounce (of a very oddly-shaped ball) has a massive effect on outcomes. It's why the games aren't actually played on paper ([as much as maybe we'd want them to be](https://gameonpaper.com/cfb)).
 
+<small>All of the code for this post can be found <a href="https://github.com/akeaswaran/cfb-pbp-analysis/blob/clean/parity">here</a>.</small>
+
 ---
 
 #### Footnotes
