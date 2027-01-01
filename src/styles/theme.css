@@ -28,7 +28,7 @@
   --foreground: #eaedf3;
   --accent: #B3a369;
   --accent-foreground: #ffffff;
-  --muted: #343f60;
+  --muted: hsl(195, 13%, 35%);
   --muted-foreground: #afb9ca;
   --border: #B3a369;
 }
