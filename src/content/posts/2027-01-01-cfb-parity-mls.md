@@ -2,8 +2,9 @@
 title: Evaluating College Football's Competitive Environment
 description: Adapting the seminal study on expected goals and future performance to college football.
 pubDatetime: 2027-01-01T17:00:00-05:00
-modDatetime: 2027-01-01T17:00:00-05:00
+modDatetime: 2027-01-02T10:00:00-05:00
 permalink: /cfb-parity-mls/
+ogImage: ../../assets/images/cfb-mls-parity/2026-12-31/2026-budget-gini-vs-predictiveness.png
 tags: ["CFB", "CFB Analytics"]
 ---
 
@@ -72,11 +73,11 @@ In our case, I used FBS versus FBS regular season games from 2014 to 2026, ignor
 - **Success % Margin**: Team Successful[^1] Plays / (Team Successful Plays + Opponent Successful Plays)
 - **Success Ratio**: (Team Successful Plays / Team Total Plays) - (Opponent Successful Plays / Opponent Total Plays)
 
-After some futzing around with point differential and points per game differential, I chose **Win %** to represent future performance. Instead of simulating 1000 team-seasons like ASA did, I chose to do 50 (mostly arbitrarily, because 1000 took too long to run on my computer). To the results!
+After some futzing around with point differential and points per game differential, I chose **Win %** across the remaining games in the season to represent future performance. Instead of simulating 1000 team-seasons like ASA did, I chose to do 50 (mostly arbitrarily, because 1000 took too long to run on my computer). To the results!
 
 ![Predictiveness - Metrics Summary](@/assets/images/cfb-mls-parity/overall/2026-12-30/summary.png)
 
-All of these metrics grade out to be incredibly poorly predictive overall, but I was surprised to see Points per Game (PPG) Margin at the top of the chart. I'm still looking for a bug in my code (surely, the score isn't [the most important analytic](https://www.lagalaxy.com/news/bruce-arena-provided-vintage-bruce-quote-when-describing-use-analytics-soccer)), but naively this makes sense: if you are consistently outscoring your opponents early in the year, you are probably a better team. If you are a better team, you are more likely to win more games in the future.
+Across the course of a season[^2], all of these metrics grade out to be incredibly poorly predictive overall, but I was surprised to see Points per Game (PPG) Margin at the top of the chart. I'm still looking for a bug in my code (surely, the score isn't [the most important analytic](https://www.lagalaxy.com/news/bruce-arena-provided-vintage-bruce-quote-when-describing-use-analytics-soccer)), but naively this makes sense: if you are consistently outscoring your opponents early in the year, you are probably a better team. If you are a better team, you are more likely to win more games in the future.
 
 ...but this does _feel_ wrong! As someone that helps run a [college football analytics site](https://gameonpaper.com) that prides itself on its emphasis on EPA/Play, I have some personal stake in its primacy! However, as best as I can find, EPA and EPA/play are most frequently cited as _descriptive_ measures of team quality rather than _prescriptive_/_predictive_ measures. Most analyses comparing EPA to wins answer the question: "did the team that gained more EPA win the game?", which is a _slightly_ different question compared to "does a team that gains more EPA win future games?" Some examples:
 
@@ -87,7 +88,7 @@ Nevertheless, this relationship between PPG Margin and Future Win % holds across
 
 ![PPG Margin - Conf Strength](@/assets/images/cfb-mls-parity/overall/2026-12-30/conference.png)
 
-If we filter our dataset down to conference play (which makes for a comparison closer to ASA's), we see the same results:
+If we filter our dataset down to conference play (which makes for a comparison closer to ASA's), we see the same results[^3]:
 
 ![Predictiveness - Conf Play Summary](@/assets/images/cfb-mls-parity/2026-12-31/predictiveness-conf-play.png)
 
@@ -176,7 +177,7 @@ With this in mind, do these budgetary differences actually induce differences in
 
 It's quite striking that increasing the budgetary gap between teams doesn't clearly increase predictiveness across the board. The predictiveness of budgetary differences alone on wins is also quite poor: only 6% of the variance in wins can be explained this way.
 
-Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_[^2] that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
+Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_[^4] that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
 
 Finally, if we swap in budget disparity in place of conference wins disparity, the relationship between stratification and predictiveness becomes wholly unclear:
 
@@ -193,7 +194,7 @@ With all of this data in hand, what did we learn about (major) college football 
 3. The more stratified a conference is (by wins), the more predictable it tends to be. _However_, the same does _not_ hold true for _budgetary_ stratification.
 4. While budget disparities can pick winners accurately, they can't predict future performance as a whole. 
 
-But the passage of the PCSA makes right now an inflection point for competitive balance analysis in the sport. Player spending will be capped[^3] and player freedom of movement has been re-restricted, creating contavening effects:
+But the passage of the PCSA makes right now an inflection point for competitive balance analysis in the sport. Player spending will be capped[^5] and player freedom of movement has been re-restricted, creating contavening effects:
 
 1. If player movement is reduced, then teams can hoard talent. Parity should decrease and team performances should become more predictable.
 2. BUT if player spending is reduced, then teams can't afford to hoard talent. Parity should _increase_ and team performances should become _less_ predictable.
@@ -208,6 +209,10 @@ As it stands, college football is...statistical noise -- an enigma -- [a random 
 
 [^1]: An offensive play is “successful” if the offense gains 50% of the needed yardage on first down, 70% on second, and 100% on 3rd and 4th down. Based on [@ESPN_BillC](https://bsky.app/profile/espnbillc.bsky.social)'s definitions from FootballOutsiders (RIP) and _[Football Study Hall](https://www.amazon.com/clp/1484989961?lv=shuf&channelId=590)_.
 
-[^2]: Summarized in part in [this interview series at Forbes](https://www.forbes.com/sites/zachslaton/2012/06/04/the-author-the-economist-an-interview-with-soccernomics-authors-part-1/).
+[^2]: The spikes near the end are due to teams playing different numbers of FBS games.
 
-[^3]: In theory, it already was -- but how much you believe that depends on how much you expect anyone in college football to follow the rules.
+[^3]: The spikes near the end are due to different lengths of conference schedules.
+
+[^4]: Summarized in part in [this interview series at Forbes](https://www.forbes.com/sites/zachslaton/2012/06/04/the-author-the-economist-an-interview-with-soccernomics-authors-part-1/).
+
+[^5]: In theory, it already was -- but how much you believe that depends on how much you expect anyone in college football to follow the rules.
