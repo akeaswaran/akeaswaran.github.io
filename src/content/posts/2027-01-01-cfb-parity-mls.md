@@ -175,7 +175,7 @@ With this in mind, do these budgetary differences actually induce differences in
 
 ![Metrics - NIL Budget Tier](@/assets/images/cfb-mls-parity/2026-12-31/budget.png)
 
-It's quite striking that increasing the budgetary gap between teams doesn't clearly increase predictiveness across the board. The predictiveness of budgetary differences alone on wins is also quite poor: only 6% of the variance in wins can be explained this way.
+It's quite striking that increasing the budgetary gap between teams doesn't clearly increase predictiveness across the board, especially when you consider that a simple linear model predicting single-game winners based on budgetary differences between teams picked the right winner ~60% of the time. But under the hood, even that model has quite a poor fit: only 6% of the variance in wins could be explained via budget gaps.
 
 Additionally, we know from _[Soccernomics](https://bookshop.org/p/books/soccernomics-2026-world-cup-edition-why-european-men-and-american-women-usually-win-and-american-men-don-t-yet-simon-kuper/9aff59d84e97e72b?ean=9781645030775&next=t)_[^4] that in Europe, player wage spending explains somewhere between 70 to 90% of the variance in final standings. Is there a similar relationship in college football? Not exactly: in conference play, NIL spending only accounts for 9% of the variance in win %. 
 
